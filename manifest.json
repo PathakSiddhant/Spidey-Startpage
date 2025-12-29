@@ -1,0 +1,10 @@
+{
+  "name": "Spidey Startpage",
+  "version": "1.0",
+  "description": "Custom Spider-Man New Tab Hub",
+  "manifest_version": 3,
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "permissions": []
+} 
