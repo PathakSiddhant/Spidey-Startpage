@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,12 +7,11 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
-
 <body>
 
   <div id="youtube-player" style="position: absolute; top: -9999px; left: -9999px;"></div>
 
-  <div id="theme-btn" onclick="switchTheme()">
+  <div id="theme-btn">
     <i class="fas fa-spider"></i>
   </div>
 
@@ -40,13 +38,9 @@
   </div>
 
   <div id="main-container">
-
     <div id="nyc-skyline"></div>
-
     <div id="web-string"></div>
-
     <div id="giant-web">
-
       <svg class="spider-web-svg" viewBox="-500 -500 1500 1500" preserveAspectRatio="xMidYMid slice">
         <line x1="250" y1="250" x2="250" y2="-1000" stroke="var(--web-color)" stroke-width="2" />
         <line x1="250" y1="250" x2="1500" y2="-1000" stroke="var(--web-color)" stroke-width="2" />
@@ -56,7 +50,6 @@
         <line x1="250" y1="250" x2="-1000" y2="1500" stroke="var(--web-color)" stroke-width="2" />
         <line x1="250" y1="250" x2="-1000" y2="250" stroke="var(--web-color)" stroke-width="2" />
         <line x1="250" y1="250" x2="-1000" y2="-1000" stroke="var(--web-color)" stroke-width="2" />
-        
         <polygon points="250,50 390,110 450,250 390,390 250,450 110,390 50,250 110,110" fill="none" stroke="var(--web-color-dim)" stroke-width="1.5" />
         <polygon points="250,100 350,140 400,250 350,360 250,400 150,360 100,250 150,140" fill="none" stroke="var(--web-color-dim)" stroke-width="1.5" />
         <polygon points="250,-150 550,0 650,250 550,550 250,650 -50,550 -150,250 -50,0" fill="none" stroke="var(--web-color-dim)" stroke-width="2" />
@@ -76,49 +69,33 @@
       <a href="https://gemini.google.com" class="icon-node" style="--i:3; --dist:220px; --bg:#4E86F8"><i class="fas fa-star" style="font-size:24px; color:white;"></i></a>
       <a href="https://linkedin.com" class="icon-node" style="--i:4; --dist:220px; --bg:#0077b5"><i class="fab fa-linkedin" style="font-size:24px; color:white;"></i></a>
       <a href="https://gmail.com" class="icon-node" style="--i:5; --dist:220px; --bg:#EA4335"><i class="fas fa-envelope" style="font-size:24px; color:white;"></i></a>
-
     </div>
 
     <canvas id="shooter-canvas"></canvas>
 
     <div id="music-widget">
         <div class="music-art-wrapper">
-            <div class="music-art">
-                <i class="fas fa-headphones-alt"></i>
-            </div>
+            <div class="music-art"><i class="fas fa-headphones-alt"></i></div>
         </div>
         <div class="music-info">
             <div class="track-name" id="track-name">LOADING...</div>
             <div class="artist-name" id="artist-name">YOUTUBE MUSIC</div>
-            
             <div class="visualizer">
                 <div class="bar"></div><div class="bar"></div><div class="bar"></div>
                 <div class="bar"></div><div class="bar"></div>
             </div>
-
             <div class="music-controls">
                 <a href="https://music.youtube.com" target="_blank" class="control-btn small" title="Open YT Music">
                     <i class="fas fa-external-link-alt"></i>
                 </a>
-                
-                <div class="control-btn small" onclick="prevTrack()">
-                    <i class="fas fa-step-backward"></i>
-                </div>
-
-                <div class="control-btn main" onclick="toggleMusicState()">
-                    <i class="fas fa-play" id="play-icon"></i>
-                </div>
-                
-                <div class="control-btn small" onclick="nextTrack()">
-                    <i class="fas fa-step-forward"></i>
-                </div>
+                <div class="control-btn small" id="prev-btn"><i class="fas fa-step-backward"></i></div>
+                <div class="control-btn main" id="play-btn"><i class="fas fa-play" id="play-icon"></i></div>
+                <div class="control-btn small" id="next-btn"><i class="fas fa-step-forward"></i></div>
             </div>
         </div>
     </div>
 
-    <div id="mission-trigger-btn" onclick="openTodoModal()">
-        <i class="fas fa-clipboard-check"></i>
-    </div>
+    <div id="mission-trigger-btn"><i class="fas fa-clipboard-check"></i></div>
 
     <div id="spidey-wrapper">
       <img src="spidey.png" id="spidey-img" alt="Spider-Man">
@@ -127,30 +104,24 @@
     <div id="easter-egg-container">
         <img id="bully-gif" src="bully.gif" alt="Bully Maguire dancing">
         <audio id="bully-audio" src="bully.mp3"></audio>
-        
         <audio id="venom-audio" src="venom.mp3"></audio>
         <audio id="pizza-audio" src="pizza.mp3"></audio>
     </div>
-
   </div>
 
   <div id="todo-overlay">
     <img src="todo-spidey-tl.png" alt="" class="modal-deco deco-tl">
     <img src="todo-spidey-br.png" alt="" class="modal-deco deco-br">
-    
     <div id="todo-modal-box">
         <div class="todo-header">
             <span>SPIDEY MISSIONS</span>
-            <button id="close-todo-btn" onclick="closeTodoModal()">×</button>
+            <button id="close-todo-btn">×</button>
         </div>
-        
         <div class="todo-input-group">
             <input type="text" id="mission-input" placeholder="New Mission...">
-            <button id="add-btn" onclick="addMission()">ADD</button>
+            <button id="add-btn">ADD</button>
         </div>
-        
-        <ul id="mission-list">
-        </ul>
+        <ul id="mission-list"></ul>
     </div>
   </div>
 

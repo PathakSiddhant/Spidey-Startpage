@@ -1,10 +1,10 @@
 {
-  "name": "Spidey Startpage",
+  "name": "Spidey Hub",
   "version": "1.0",
-  "description": "Custom Spider-Man New Tab Hub",
   "manifest_version": 3,
-  "chrome_url_overrides": {
-    "newtab": "index.html"
-  },
-  "permissions": []
-} 
+  "chrome_url_overrides": { "newtab": "index.html" },
+  "permissions": ["storage"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; frame-src https://www.youtube.com;"
+  }
+}
