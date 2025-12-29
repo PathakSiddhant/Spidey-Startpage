@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spidey Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+  <div id="youtube-player" style="position: absolute; top: -9999px; left: -9999px;"></div>
+
+  <div id="theme-btn" onclick="switchTheme()">
+    <i class="fas fa-spider"></i>
+  </div>
+
+  <div id="fluid-container">
+    <div class="fluid-label">WEB FLUID</div>
+    <div class="fluid-bar-bg">
+        <div id="fluid-bar"></div>
+    </div>
+    <div class="reload-hint">PRESS 'R' TO RELOAD</div>
+  </div>
+
+  <div id="hud-top-left">
+    <div id="greeting-text">SYSTEM ONLINE</div>
+    <div id="clock-text">00:00:00</div>
+    <div id="date-text">JAN 01, 2026</div>
+
+    <div id="weather-container">
+      <i id="weather-icon" class="fas fa-spinner fa-spin"></i>
+      <div class="weather-info">
+        <span id="weather-temp">--°C</span>
+        <span id="weather-desc">SCANNING...</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="main-container">
+
+    <div id="nyc-skyline"></div>
+
+    <div id="web-string"></div>
+
+    <div id="giant-web">
+
+      <svg class="spider-web-svg" viewBox="-500 -500 1500 1500" preserveAspectRatio="xMidYMid slice">
+        <line x1="250" y1="250" x2="250" y2="-1000" stroke="var(--web-color)" stroke-width="2" />
+        <line x1="250" y1="250" x2="1500" y2="-1000" stroke="var(--web-color)" stroke-width="2" />
+        <line x1="250" y1="250" x2="1500" y2="250" stroke="var(--web-color)" stroke-width="2" />
+        <line x1="250" y1="250" x2="1500" y2="1500" stroke="var(--web-color)" stroke-width="2" />
+        <line x1="250" y1="250" x2="250" y2="1500" stroke="var(--web-color)" stroke-width="2" />
+        <line x1="250" y1="250" x2="-1000" y2="1500" stroke="var(--web-color)" stroke-width="2" />
+        <line x1="250" y1="250" x2="-1000" y2="250" stroke="var(--web-color)" stroke-width="2" />
+        <line x1="250" y1="250" x2="-1000" y2="-1000" stroke="var(--web-color)" stroke-width="2" />
+        
+        <polygon points="250,50 390,110 450,250 390,390 250,450 110,390 50,250 110,110" fill="none" stroke="var(--web-color-dim)" stroke-width="1.5" />
+        <polygon points="250,100 350,140 400,250 350,360 250,400 150,360 100,250 150,140" fill="none" stroke="var(--web-color-dim)" stroke-width="1.5" />
+        <polygon points="250,-150 550,0 650,250 550,550 250,650 -50,550 -150,250 -50,0" fill="none" stroke="var(--web-color-dim)" stroke-width="2" />
+        <polygon points="250,-400 700,-100 900,250 700,700 250,900 -200,700 -400,250 -200,-100" fill="none" stroke="var(--web-color-dim)" stroke-width="2" />
+      </svg>
+
+      <div id="search-container">
+        <form action="https://www.google.com/search" method="get" target="_blank">
+          <input type="text" name="q" placeholder="Search the Web..." autocomplete="off">
+          <button type="submit"><i class="fas fa-search"></i></button>
+        </form>
+      </div>
+
+      <a href="https://github.com" class="icon-node" style="--i:0; --dist:220px; --bg:#24292e"><i class="fab fa-github" style="font-size:24px; color:white;"></i></a>
+      <a href="https://youtube.com" class="icon-node" style="--i:1; --dist:220px; --bg:#FF0000"><i class="fab fa-youtube" style="font-size:24px; color:white;"></i></a>
+      <a href="https://chatgpt.com" class="icon-node" style="--i:2; --dist:220px; --bg:#10a37f"><i class="fas fa-robot" style="font-size:24px; color:white;"></i></a>
+      <a href="https://gemini.google.com" class="icon-node" style="--i:3; --dist:220px; --bg:#4E86F8"><i class="fas fa-star" style="font-size:24px; color:white;"></i></a>
+      <a href="https://linkedin.com" class="icon-node" style="--i:4; --dist:220px; --bg:#0077b5"><i class="fab fa-linkedin" style="font-size:24px; color:white;"></i></a>
+      <a href="https://gmail.com" class="icon-node" style="--i:5; --dist:220px; --bg:#EA4335"><i class="fas fa-envelope" style="font-size:24px; color:white;"></i></a>
+
+    </div>
+
+    <canvas id="shooter-canvas"></canvas>
+
+    <div id="music-widget">
+        <div class="music-art-wrapper">
+            <div class="music-art">
+                <i class="fas fa-headphones-alt"></i>
+            </div>
+        </div>
+        <div class="music-info">
+            <div class="track-name" id="track-name">LOADING...</div>
+            <div class="artist-name" id="artist-name">YOUTUBE MUSIC</div>
+            
+            <div class="visualizer">
+                <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                <div class="bar"></div><div class="bar"></div>
+            </div>
+
+            <div class="music-controls">
+                <a href="https://music.youtube.com" target="_blank" class="control-btn small" title="Open YT Music">
+                    <i class="fas fa-external-link-alt"></i>
+                </a>
+                
+                <div class="control-btn small" onclick="prevTrack()">
+                    <i class="fas fa-step-backward"></i>
+                </div>
+
+                <div class="control-btn main" onclick="toggleMusicState()">
+                    <i class="fas fa-play" id="play-icon"></i>
+                </div>
+                
+                <div class="control-btn small" onclick="nextTrack()">
+                    <i class="fas fa-step-forward"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="mission-trigger-btn" onclick="openTodoModal()">
+        <i class="fas fa-clipboard-check"></i>
+    </div>
+
+    <div id="spidey-wrapper">
+      <img src="spidey.png" id="spidey-img" alt="Spider-Man">
+    </div>
+
+    <div id="easter-egg-container">
+        <img id="bully-gif" src="bully.gif" alt="Bully Maguire dancing">
+        <audio id="bully-audio" src="bully.mp3"></audio>
+        
+        <audio id="venom-audio" src="venom.mp3"></audio>
+        <audio id="pizza-audio" src="pizza.mp3"></audio>
+    </div>
+
+  </div>
+
+  <div id="todo-overlay">
+    <img src="todo-spidey-tl.png" alt="" class="modal-deco deco-tl">
+    <img src="todo-spidey-br.png" alt="" class="modal-deco deco-br">
+    
+    <div id="todo-modal-box">
+        <div class="todo-header">
+            <span>SPIDEY MISSIONS</span>
+            <button id="close-todo-btn" onclick="closeTodoModal()">×</button>
+        </div>
+        
+        <div class="todo-input-group">
+            <input type="text" id="mission-input" placeholder="New Mission...">
+            <button id="add-btn" onclick="addMission()">ADD</button>
+        </div>
+        
+        <ul id="mission-list">
+        </ul>
+    </div>
+  </div>
+
+  <audio id="audio-open" src="open.mp3"></audio>
+  <audio id="audio-close" src="close.mp3"></audio>
+  <audio id="audio-empty" src="emptygun.mp3"></audio>
+  <audio id="audio-reload" src="gunreload.mp3"></audio>
+
+  <div id="custom-cursor"></div>
+  <div id="cursor-dot"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
