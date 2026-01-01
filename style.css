@@ -793,7 +793,7 @@ body {
 
 /* Agar bottom wala abhi bhi chota lage toh specifically bada kar dena */
 .deco-br {
-    max-width: 380px; /* Bottom wale ko thoda aur bada rakha hai */
+    max-width: 450px; /* Bottom wale ko thoda aur bada rakha hai */
 }
 
 /* --- Cursor --- */
